@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sandy Mehandi Artist — Exquisite, skin-safe bridal henna artistry in Viluppuram, Tamil Nadu. Organic henna, deep stain guarantee. Book your bridal mehndi today." />
+  <title>Sandy Mehandi Artist | Bridal Henna Artistry · Viluppuram</title>
+
+  <!-- Google Fonts: Playfair Display + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            heritage: {
+              ivory: '#FAF7F2',
+              wine: '#4C0519',
+              maroon: '#881337',
+              gold: '#D97706',
+              goldLight: '#FBBF24',
+            }
+          },
+          animation: {
+            'pulse-soft': 'pulseSoft 2.4s ease-in-out infinite',
+            'fade-up': 'fadeUp 0.7s ease-out forwards',
+          },
+          keyframes: {
+            pulseSoft: {
+              '0%, 100%': { boxShadow: '0 0 0 0 rgba(136, 19, 55, 0.45)' },
+              '50%': { boxShadow: '0 0 0 14px rgba(136, 19, 55, 0)' },
+            },
+            fadeUp: {
+              '0%': { opacity: '0', transform: 'translateY(20px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    /* ─── Base & Atmosphere ─── */
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: #FAF7F2;
+      color: #1c1917;
+    }
+    h1, h2, h3, h4, .font-serif {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* Soft paper grain for heritage depth (not flat) */
+    .bg-atmosphere {
+      background-color: #FAF7F2;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 10% 0%, rgba(217, 119, 6, 0.06), transparent 55%),
+        radial-gradient(ellipse 60% 40% at 90% 20%, rgba(136, 19, 55, 0.05), transparent 50%),
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    }
+
+    /* Sticky header shrink on scroll */
+    #site-header {
+      transition: padding 0.35s ease, background 0.35s ease, box-shadow 0.35s ease, backdrop-filter 0.35s ease;
+    }
+    #site-header.is-scrolled {
+      padding-top: 0.5rem;
+      padding-bottom: 0.5rem;
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 rgba(76, 5, 25, 0.08);
+    }
+    #site-header.is-scrolled .brand-mark { font-size: 1.15rem; }
+    #site-header .brand-mark {
+      transition: font-size 0.35s ease;
+    }
+
+    /* Hero full-bleed visual plane — bridal henna with marigold */
+    .hero-plane {
+      background-image:
+        linear-gradient(105deg, rgba(28, 25, 23, 0.82) 0%, rgba(28, 25, 23, 0.5) 45%, rgba(76, 5, 25, 0.4) 100%),
+        url('https://images.unsplash.com/photo-1771992230505-97e0c3d38213?auto=format&fit=crop&w=2000&q=80');
+      background-size: cover;
+      background-position: center 40%;
+    }
+
+    /* Portfolio hover zoom + overlay */
+    .portfolio-item img {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .portfolio-item:hover img {
+      transform: scale(1.08);
+    }
+    .portfolio-overlay {
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .portfolio-item:hover .portfolio-overlay {
+      opacity: 1;
+    }
+    .portfolio-item.hidden-filter {
+      display: none;
+    }
+
+    /* Filter tab active state */
+    .filter-tab.active {
+      background-color: #4C0519;
+      color: #FAF7F2;
+      border-color: #4C0519;
+    }
+
+    /* Event type selector cards */
+    .event-option {
+      transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+      cursor: pointer;
+    }
+    .event-option:hover { transform: translateY(-2px); }
+    .event-option.selected {
+      border-color: #881337;
+      background: rgba(136, 19, 55, 0.06);
+      box-shadow: inset 0 0 0 1px #881337;
+    }
+
+    /* WhatsApp pulse CTA */
+    .btn-whatsapp-pulse {
+      animation: pulseSoft 2.4s ease-in-out infinite;
+    }
+
+    /* Calendar day cells */
+    .cal-day {
+      min-height: 3.25rem;
+      transition: background 0.2s ease;
+    }
+    .cal-day.has-status:hover {
+      background: rgba(136, 19, 55, 0.06);
+    }
+
+    /* Lightbox */
+    #lightbox {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+    #lightbox.open {
+      opacity: 1;
+      visibility: visible;
+    }
+    #lightbox img {
+      transform: scale(0.94);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #lightbox.open img {
+      transform: scale(1);
+    }
+
+    /* Range slider accent */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      background: #e7e5e4;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #4C0519;
+      border: 3px solid #FBBF24;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(76, 5, 25, 0.25);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #4C0519;
+      border: 3px solid #FBBF24;
+      cursor: pointer;
+    }
+
+    /* Toggle switch */
+    .toggle-track {
+      transition: background 0.25s ease;
+    }
+    .toggle-thumb {
+      transition: transform 0.25s ease;
+    }
+    .toggle-on .toggle-track { background: #881337; }
+    .toggle-on .toggle-thumb { transform: translateX(1.25rem); }
+
+    /* Mobile nav */
+    #mobile-nav {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+    #mobile-nav.open { max-height: 320px; }
+
+    /* Reveal on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-atmosphere antialiased">
+
+  <!-- ═══════════════════════════════════════════
+       STICKY HEADER
+  ═══════════════════════════════════════════ -->
+  <header id="site-header" class="fixed top-0 inset-x-0 z-50 py-4 px-4 sm:px-6 lg:px-10">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+      <a href="#top" class="group flex flex-col leading-tight">
+        <span class="brand-mark font-serif text-xl sm:text-2xl text-rose-950 tracking-tight group-hover:text-rose-900 transition-colors">
+          Sandy Mehandi Artist
+        </span>
+        <span class="text-[10px] sm:text-xs uppercase tracking-[0.22em] text-amber-700/80 font-medium">
+          Viluppuram · Bridal Artistry
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-stone-700">
+        <a href="#safety" class="hover:text-rose-900 transition-colors">Skin-Safe</a>
+        <a href="#portfolio" class="hover:text-rose-900 transition-colors">Portfolio</a>
+        <a href="#estimator" class="hover:text-rose-900 transition-colors">Estimate</a>
+        <a href="#calendar" class="hover:text-rose-900 transition-colors">Availability</a>
+        <a href="#contact" class="hover:text-rose-900 transition-colors">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="https://wa.me/918778729367"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="hidden sm:inline-flex items-center gap-2 bg-rose-950 text-stone-50 text-sm font-semibold px-4 py-2.5 hover:bg-rose-900 transition-colors">
+          <i class="fa-brands fa-whatsapp text-base"></i>
+          Book Now
+        </a>
+        <button id="menu-toggle" type="button" class="md:hidden w-10 h-10 flex items-center justify-center text-rose-950" aria-label="Open menu">
+          <i class="fa-solid fa-bars text-xl"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile nav drawer -->
+    <div id="mobile-nav" class="md:hidden mt-3 border-t border-rose-950/10">
+      <div class="flex flex-col gap-1 py-3 px-1 text-sm font-medium text-stone-700">
+        <a href="#safety" class="mobile-link py-2.5 px-2 hover:text-rose-900">Skin-Safe Promise</a>
+        <a href="#portfolio" class="mobile-link py-2.5 px-2 hover:text-rose-900">Portfolio</a>
+        <a href="#estimator" class="mobile-link py-2.5 px-2 hover:text-rose-900">Price Estimator</a>
+        <a href="#calendar" class="mobile-link py-2.5 px-2 hover:text-rose-900">Availability</a>
+        <a href="#contact" class="mobile-link py-2.5 px-2 hover:text-rose-900">Contact</a>
+        <a href="https://wa.me/918778729367" target="_blank" rel="noopener noreferrer"
+           class="mt-2 inline-flex items-center justify-center gap-2 bg-rose-950 text-stone-50 font-semibold py-3">
+          <i class="fa-brands fa-whatsapp"></i> Book on WhatsApp
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ═══════════════════════════════════════════
+         1. HERO — Full-bleed conversion first viewport
+    ═══════════════════════════════════════════ -->
+    <section class="hero-plane relative min-h-[100svh] flex flex-col justify-end sm:justify-center pb-28 sm:pb-20 pt-28">
+      <!-- Subtle gold ornament line -->
+      <div class="absolute top-24 left-0 right-0 h-px bg-gradient-to-r from-transparent via-amber-400/40 to-transparent pointer-events-none" aria-hidden="true"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-10">
+        <div class="max-w-2xl">
+          <!-- Trust badge -->
+          <div class="inline-flex items-center gap-2 bg-stone-50/95 text-rose-950 text-xs sm:text-sm font-semibold tracking-wide px-3.5 py-2 mb-6 border border-amber-400/50 shadow-sm backdrop-blur-sm">
+            <span class="text-amber-500" aria-hidden="true">★</span>
+            <span>4.9 Stars (84+ Google Reviews) in Viluppuram</span>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl xl:text-7xl text-stone-50 leading-[1.08] tracking-tight mb-5">
+            Sandy Mehandi Artist
+          </h1>
+          <p class="font-serif text-xl sm:text-2xl lg:text-3xl text-amber-200/95 italic leading-snug mb-4 max-w-xl">
+            Exquisite, Skin-Safe Bridal Artistry for Your Special Day.
+          </p>
+          <p class="text-stone-200/90 text-sm sm:text-base leading-relaxed max-w-md mb-8 font-light">
+            Hand-drawn bridal henna in Viluppuram — organic powder, deep mahogany stain, and artistry that photographs beautifully from engagement to reception.
+          </p>
+
+          <!-- Dual CTAs -->
+          <div class="flex flex-col sm:flex-row gap-3 sm:gap-4">
+            <a href="#estimator"
+               class="inline-flex items-center justify-center gap-2 border-2 border-amber-400/80 text-stone-50 font-semibold px-6 py-3.5 hover:bg-amber-400/15 transition-all duration-300 text-center">
+              <i class="fa-solid fa-calculator text-amber-400"></i>
+              Calculate Price Estimate
+            </a>
+            <a href="https://wa.me/918778729367?text=Hi%20Sandy!%20I%20saw%20your%20portfolio%20and%20would%20love%20to%20check%20availability%20for%20my%20event."
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn-whatsapp-pulse inline-flex items-center justify-center gap-2 bg-rose-950 text-stone-50 font-semibold px-6 py-3.5 hover:bg-rose-900 transition-colors text-center border border-rose-900">
+              <i class="fa-brands fa-whatsapp text-lg"></i>
+              Book on WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating contact bar -->
+      <div class="absolute bottom-0 inset-x-0 bg-stone-950/85 backdrop-blur-md border-t border-amber-400/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 text-stone-200 text-xs sm:text-sm">
+          <div class="flex items-start sm:items-center gap-2.5">
+            <i class="fa-solid fa-location-dot text-amber-400 mt-0.5 sm:mt-0 shrink-0"></i>
+            <span>11/a Murugan Kovil Street, KK Rd, Anna Nagar, Viluppuram</span>
+          </div>
+          <a href="tel:+918778729367" class="flex items-center gap-2.5 hover:text-amber-300 transition-colors font-medium">
+            <i class="fa-solid fa-phone text-amber-400"></i>
+            <span>087787 29367</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         2. SKIN-SAFE ORGANIC TRUST
+    ═══════════════════════════════════════════ -->
+    <section id="safety" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-10">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <p class="text-amber-700 text-xs uppercase tracking-[0.28em] font-semibold mb-3">The Skin-Safe Promise</p>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-rose-950 leading-tight mb-4">
+            Beauty that honours your skin
+          </h2>
+          <p class="text-stone-600 text-base sm:text-lg leading-relaxed">
+            Every cone is mixed fresh — no chemical dyes, no black henna, no shortcuts. Just tradition, purity, and stain that lasts through your celebrations.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8 lg:gap-12">
+          <!-- Trust 1 -->
+          <article class="reveal group text-center md:text-left border-t border-amber-400/60 pt-8">
+            <div class="inline-flex items-center justify-center w-14 h-14 mb-5 text-rose-950 border border-rose-950/15 bg-stone-50 group-hover:border-amber-400 group-hover:text-amber-700 transition-colors duration-300">
+              <i class="fa-solid fa-leaf text-xl"></i>
+            </div>
+            <h3 class="font-serif text-2xl text-rose-950 mb-3">100% Organic Henna</h3>
+            <p class="text-stone-600 leading-relaxed text-[15px]">
+              Pure, hand-picked chemical-free powder — sourced for bridal-grade colour and gentle on sensitive bridal skin.
+            </p>
+          </article>
+
+          <!-- Trust 2 -->
+          <article class="reveal group text-center md:text-left border-t border-amber-400/60 pt-8" style="transition-delay: 0.1s">
+            <div class="inline-flex items-center justify-center w-14 h-14 mb-5 text-rose-950 border border-rose-950/15 bg-stone-50 group-hover:border-amber-400 group-hover:text-amber-700 transition-colors duration-300">
+              <i class="fa-solid fa-droplet text-xl"></i>
+            </div>
+            <h3 class="font-serif text-2xl text-rose-950 mb-3">Deep Stain Guarantee</h3>
+            <p class="text-stone-600 leading-relaxed text-[15px]">
+              Rich, dark mahogany stain that deepens overnight and peaks beautifully on your wedding day — designed for photographs and lasting memory.
+            </p>
+          </article>
+
+          <!-- Trust 3 -->
+          <article class="reveal group text-center md:text-left border-t border-amber-400/60 pt-8" style="transition-delay: 0.2s">
+            <div class="inline-flex items-center justify-center w-14 h-14 mb-5 text-rose-950 border border-rose-950/15 bg-stone-50 group-hover:border-amber-400 group-hover:text-amber-700 transition-colors duration-300">
+              <i class="fa-solid fa-flask text-xl"></i>
+            </div>
+            <h3 class="font-serif text-2xl text-rose-950 mb-3">Skin-Safe Ingredients</h3>
+            <p class="text-stone-600 leading-relaxed text-[15px]">
+              Mixed purely with natural Nilgiri oil, fresh lemon, and a sugar-water sealant — nothing harsh, everything intentional.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Divider ornament -->
+    <div class="max-w-xs mx-auto h-px bg-gradient-to-r from-transparent via-amber-500/50 to-transparent" aria-hidden="true"></div>
+
+    <!-- ═══════════════════════════════════════════
+         3. DYNAMIC PORTFOLIO GRID
+    ═══════════════════════════════════════════ -->
+    <section id="portfolio" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-10">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10 reveal">
+          <div class="max-w-xl">
+            <p class="text-amber-700 text-xs uppercase tracking-[0.28em] font-semibold mb-3">Signature Work</p>
+            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-rose-950 leading-tight">
+              Portfolio of bridal &amp; festive artistry
+            </h2>
+          </div>
+          <p class="text-stone-600 max-w-sm text-sm sm:text-base leading-relaxed">
+            From heavy South Indian bridal canvases to delicate festive motifs — filter by style and enlarge any design.
+          </p>
+        </div>
+
+        <!-- Filter tabs -->
+        <div class="flex flex-wrap gap-2 mb-10 reveal" role="tablist" aria-label="Portfolio filters">
+          <button type="button" class="filter-tab active px-4 py-2 text-sm font-medium border border-rose-950/20 text-rose-950 transition-all duration-200" data-filter="all">All</button>
+          <button type="button" class="filter-tab px-4 py-2 text-sm font-medium border border-rose-950/20 text-stone-600 hover:border-rose-900 hover:text-rose-900 transition-all duration-200" data-filter="bridal">Bridal Heavy</button>
+          <button type="button" class="filter-tab px-4 py-2 text-sm font-medium border border-rose-950/20 text-stone-600 hover:border-rose-900 hover:text-rose-900 transition-all duration-200" data-filter="arabic">Arabic / Indo-Arabic</button>
+          <button type="button" class="filter-tab px-4 py-2 text-sm font-medium border border-rose-950/20 text-stone-600 hover:border-rose-900 hover:text-rose-900 transition-all duration-200" data-filter="minimal">Minimal / Festive</button>
+          <button type="button" class="filter-tab px-4 py-2 text-sm font-medium border border-rose-950/20 text-stone-600 hover:border-rose-900 hover:text-rose-900 transition-all duration-200" data-filter="groom">Groom Designs</button>
+        </div>
+
+        <!-- Image grid — authentic bridal henna from Unsplash -->
+        <div id="portfolio-grid" class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 lg:gap-5">
+          <!-- Bridal Heavy -->
+          <button type="button" class="portfolio-item relative overflow-hidden aspect-[3/4] group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500" data-category="bridal"
+            data-src="https://images.unsplash.com/photo-1771992230505-97e0c3d38213?auto=format&fit=crop&w=1200&q=80"
+            data-alt="Bride hands with intricate henna and marigold flowers"
+            aria-label="Enlarge bridal henna design">
+            <img src="https://images.unsplash.com/photo-1771992230505-97e0c3d38213?auto=format&fit=crop&w=700&q=80" alt="Bridal heavy mehndi with marigolds" class="w-full h-full object-cover" loading="lazy" />
+            <div class="portfolio-overlay absolute inset-0 bg-rose-950/55 flex items-center justify-center">
+              <span class="text-stone-50 text-sm font-semibold tracking-wide border border-amber-400/70 px-4 py-2">Click to Enlarge</span>
+            </div>
+          </button>
+
+          <button type="button" class="portfolio-item relative overflow-hidden aspect-[3/4] group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500" data-category="bridal"
+            data-src="https://images.unsplash.com/photo-1762162089047-97e09435984d?auto=format&fit=crop&w=1200&q=80"
+            data-alt="Hands adorned with dense bridal henna and gold jewelry"
+            aria-label="Enlarge bridal henna design">
+            <img src="https://images.unsplash.com/photo-1762162089047-97e09435984d?auto=format&fit=crop&w=700&q=80" alt="Bridal mehndi with gold jewelry" class="w-full h-full object-cover" loading="lazy" />
+            <div class="portfolio-overlay absolute inset-0 bg-rose-950/55 flex items-center justify-center">
+              <span class="text-stone-50 text-sm font-semibold tracking-wide border border-amber-400/70 px-4 py-2">Click to Enlarge</span>
+            </div>
+          </button>
+
+          <button type="button" class="portfolio-item relative overflow-hidden aspect-[3/4] group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500" data-category="bridal"
+            data-src="https://images.unsplash.com/photo-1771992230380-bc023f41771e?auto=format&fit=crop&w=1200&q=80"
+            data-alt="Close-up of intricate bridal henna with ring"
+            aria-label="Enlarge bridal henna design">
+            <img src="https://images.unsplash.com/photo-1771992230380-bc023f41771e?auto=format&fit=crop&w=700&q=80" alt="Intricate bridal henna detail" class="w-full h-full object-cover" loading="lazy" />
+            <div class="portfolio-overlay absolute inset-0 bg-rose-950/55 flex items-center justify-center">
+              <span class="text-stone-50 text-sm font-semibold tracking-wide border border-amber-400/70 px-4 py-2">Click to Enlarge</span>
+            </div>
+          </button>
+
+          <!-- Arabic / Indo-Arabic -->
+          <button type="button" class="portfolio-item relative overflow-hidden aspect-[3/4] group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500" data-category="arabic"
+            data-src="https://images.unsplash.com/photo-1771992231021-b93c4c4df9d1?auto=format&fit=crop&w=1200&q=80"
+            data-alt="Bride with marigold adornment and henna on hands"
+            aria-label="Enlarge Arabic henna design">
+            <img src="https://images.unsplash.com/photo-1771992231021-b93c4c4df9d1?auto=format&fit=crop&w=700&q=80" alt="Indo-Arabic bridal henna portrait" class="w-full h-full object-cover" loading="lazy" />
+            <div class="portfolio-overlay absolute inset-0 bg-rose-950/55 flex items-center justify-center">
+              <span class="text-stone-50 text-sm font-semibold tracking-wide border border-amber-400/70 px-4 py-2">Click to Enlarge</span>
+            </div>
+          </button>
+
+          <button type="button" class="portfolio-item relative overflow-hidden aspect-[3/4] group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500" data-category="arabic"
+            data-src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1200&q=80"
+            data-alt="Trailing Indo-Arabic mehndi pattern on hand"
+            aria-label="Enlarge Indo-Arabic henna design">
+            <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=80" alt="Arabic style mehndi trail" class="w-full h-full object-cover" loading="lazy" />
+            <div class="portfolio-overlay absolute inset-0 bg-rose-950/55 flex items-center justify-center">
+              <span class="text-stone-50 text-sm font-semibold tracking-wide border border-amber-400/70 px-4 py-2">Click to Enlarge</span>
+            </div>
+          </button>
+
+          <!-- Minimal / Festive -->
+          <button type="button" class="portfolio-item relative overflow-hidden aspect-[3/4] group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500" data-category="minimal"
+            data-src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=1200&q=80"
+            data-alt="Delicate festive floral motif suitable for guests"
+            aria-label="Enlarge festive henna design">
+            <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=700&q=80" alt="Festive delicate floral styling" class="w-full h-full object-cover" loading="lazy" />
+            <div class="portfolio-overlay absolute inset-0 bg-rose-950/55 flex items-center justify-center">
+              <span class="text-stone-50 text-sm font-semibold tracking-wide border border-amber-400/70 px-4 py-2">Click to Enlarge</span>
+            </div>
+          </button>
+
+          <button type="button" class="portfolio-item relative overflow-hidden aspect-[3/4] group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500" data-category="minimal"
+            data-src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80"
+            data-alt="Soft festive celebration styling for party mehndi"
+            aria-label="Enlarge minimal henna design">
+            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=700&q=80" alt="Minimal festive celebration look" class="w-full h-full object-cover" loading="lazy" />
+            <div class="portfolio-overlay absolute inset-0 bg-rose-950/55 flex items-center justify-center">
+              <span class="text-stone-50 text-sm font-semibold tracking-wide border border-amber-400/70 px-4 py-2">Click to Enlarge</span>
+            </div>
+          </button>
+
+          <!-- Groom Designs -->
+          <button type="button" class="portfolio-item relative overflow-hidden aspect-[3/4] group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500" data-category="groom"
+            data-src="https://images.unsplash.com/photo-1583939411023-14783179e31b?auto=format&fit=crop&w=1200&q=80"
+            data-alt="Elegant groom-side ceremony detail with henna accents"
+            aria-label="Enlarge groom henna design">
+            <img src="https://images.unsplash.com/photo-1583939411023-14783179e31b?auto=format&fit=crop&w=700&q=80" alt="Groom ceremony henna styling" class="w-full h-full object-cover" loading="lazy" />
+            <div class="portfolio-overlay absolute inset-0 bg-rose-950/55 flex items-center justify-center">
+              <span class="text-stone-50 text-sm font-semibold tracking-wide border border-amber-400/70 px-4 py-2">Click to Enlarge</span>
+            </div>
+          </button>
+
+          <button type="button" class="portfolio-item relative overflow-hidden aspect-[3/4] group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500" data-category="groom"
+            data-src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1200&q=80"
+            data-alt="Couple ceremony moment with complementary henna"
+            aria-label="Enlarge groom henna design">
+            <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=700&q=80" alt="Groom and bridal ceremony henna" class="w-full h-full object-cover" loading="lazy" />
+            <div class="portfolio-overlay absolute inset-0 bg-rose-950/55 flex items-center justify-center">
+              <span class="text-stone-50 text-sm font-semibold tracking-wide border border-amber-400/70 px-4 py-2">Click to Enlarge</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         4. INTERACTIVE QUOTE ESTIMATOR
+    ═══════════════════════════════════════════ -->
+    <section id="estimator" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-10 bg-gradient-to-b from-rose-950/[0.03] to-transparent">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+          <p class="text-amber-700 text-xs uppercase tracking-[0.28em] font-semibold mb-3">Instant Quote</p>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-rose-950 leading-tight mb-4">
+            Estimate your mehndi package
+          </h2>
+          <p class="text-stone-600 text-base sm:text-lg leading-relaxed">
+            Choose your event, adjust the details, and see a live estimate — then book the package on WhatsApp in one tap.
+          </p>
+        </div>
+
+        <div class="max-w-4xl mx-auto reveal">
+          <div class="bg-stone-50 border border-rose-950/10 shadow-[0_20px_60px_-20px_rgba(76,5,25,0.15)] overflow-hidden">
+            <!-- Estimator header bar -->
+            <div class="bg-rose-950 px-6 sm:px-8 py-5 flex items-center justify-between gap-4">
+              <div>
+                <h3 class="font-serif text-xl sm:text-2xl text-stone-50">Package Calculator</h3>
+                <p class="text-rose-200/80 text-xs sm:text-sm mt-0.5">Starting prices · final quote confirmed on chat</p>
+              </div>
+              <i class="fa-solid fa-wand-magic-sparkles text-amber-400 text-xl hidden sm:block" aria-hidden="true"></i>
+            </div>
+
+            <div class="p-6 sm:p-8 lg:p-10 space-y-8">
+              <!-- Event type selector -->
+              <fieldset>
+                <legend class="text-sm font-semibold text-rose-950 uppercase tracking-wider mb-4">Event Type</legend>
+                <div class="grid sm:grid-cols-3 gap-3" id="event-options">
+                  <label class="event-option selected border-2 border-stone-200 p-4 block" data-type="bridal" data-base="5000" data-unit="hands">
+                    <input type="radio" name="eventType" value="bridal" class="sr-only" checked />
+                    <span class="block font-serif text-lg text-rose-950 mb-1">Bridal Full Hands &amp; Feet</span>
+                    <span class="block text-amber-700 text-sm font-semibold">Starts at ₹5,000</span>
+                    <span class="block text-stone-500 text-xs mt-2 leading-relaxed">Complete bridal canvas for the big day</span>
+                  </label>
+                  <label class="event-option border-2 border-stone-200 p-4 block" data-type="festive" data-base="200" data-unit="hands">
+                    <input type="radio" name="eventType" value="festive" class="sr-only" />
+                    <span class="block font-serif text-lg text-rose-950 mb-1">Festive / Party Per Hand</span>
+                    <span class="block text-amber-700 text-sm font-semibold">Starts at ₹200</span>
+                    <span class="block text-stone-500 text-xs mt-2 leading-relaxed">Ideal for karva, diwali &amp; parties</span>
+                  </label>
+                  <label class="event-option border-2 border-stone-200 p-4 block" data-type="group" data-base="2500" data-unit="guests">
+                    <input type="radio" name="eventType" value="group" class="sr-only" />
+                    <span class="block font-serif text-lg text-rose-950 mb-1">Baby Shower / Guest Package</span>
+                    <span class="block text-amber-700 text-sm font-semibold">Starts at ₹2,500</span>
+                    <span class="block text-stone-500 text-xs mt-2 leading-relaxed">Group package for guests &amp; family</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <!-- Quantity slider -->
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <label for="qty-slider" id="qty-label" class="text-sm font-semibold text-rose-950 uppercase tracking-wider">
+                    Number of Hands to design
+                  </label>
+                  <span id="qty-value" class="font-serif text-2xl text-rose-950 tabular-nums">2</span>
+                </div>
+                <input type="range" id="qty-slider" min="1" max="20" value="2" class="w-full" />
+                <div class="flex justify-between text-xs text-stone-400 mt-1.5">
+                  <span>1</span>
+                  <span id="qty-max-label">20</span>
+                </div>
+              </div>
+
+              <!-- Feet toggle -->
+              <div class="flex items-center justify-between gap-4 py-4 border-y border-stone-200">
+                <div>
+                  <p class="font-semibold text-rose-950">Add Feet Design?</p>
+                  <p class="text-sm text-stone-500 mt-0.5">Intricate soles &amp; ankles · <span class="text-amber-700 font-medium">+₹1,500</span></p>
+                </div>
+                <button type="button" id="feet-toggle" class="toggle-track relative w-12 h-7 rounded-full bg-stone-300 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500" role="switch" aria-checked="false" aria-label="Add feet design">
+                  <span class="toggle-thumb absolute top-0.5 left-0.5 w-6 h-6 rounded-full bg-stone-50 shadow"></span>
+                </button>
+              </div>
+
+              <!-- Preferred date (feeds WhatsApp message) -->
+              <div>
+                <label for="event-date" class="text-sm font-semibold text-rose-950 uppercase tracking-wider mb-3 block">Preferred Date</label>
+                <input type="date" id="event-date"
+                  class="w-full sm:w-auto border border-stone-300 bg-white px-4 py-3 text-stone-800 focus:outline-none focus:border-rose-900 focus:ring-1 focus:ring-rose-900" />
+              </div>
+
+              <!-- Live price display -->
+              <div class="bg-rose-950 text-center px-6 py-8 relative overflow-hidden">
+                <div class="absolute inset-0 opacity-20 pointer-events-none"
+                  style="background: radial-gradient(circle at 70% 30%, #FBBF24, transparent 55%);" aria-hidden="true"></div>
+                <p class="text-rose-200/90 text-xs uppercase tracking-[0.25em] font-medium relative">Estimated Total</p>
+                <p id="price-display" class="font-serif text-5xl sm:text-6xl text-stone-50 mt-2 relative tabular-nums">
+                  ₹5,000
+                </p>
+                <p class="text-amber-300/90 text-sm mt-3 relative" id="price-breakdown">
+                  Bridal package base
+                </p>
+              </div>
+
+              <!-- Book via WhatsApp -->
+              <button type="button" id="book-whatsapp-btn"
+                class="btn-whatsapp-pulse w-full inline-flex items-center justify-center gap-3 bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-base sm:text-lg py-4 px-6 transition-colors duration-300">
+                <i class="fa-brands fa-whatsapp text-2xl"></i>
+                Book This Package via WhatsApp
+              </button>
+              <p class="text-center text-xs text-stone-500">
+                Opens WhatsApp with your package details pre-filled · No payment required to enquire
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         5. BOOKED-OUT LIVE CALENDAR MOCKUP
+    ═══════════════════════════════════════════ -->
+    <section id="calendar" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-10">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid lg:grid-cols-5 gap-10 lg:gap-14 items-start">
+          <div class="lg:col-span-2 reveal">
+            <p class="text-amber-700 text-xs uppercase tracking-[0.28em] font-semibold mb-3">Season Availability</p>
+            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-rose-950 leading-tight mb-4">
+              Wedding weekends fill fast
+            </h2>
+            <p class="text-stone-600 leading-relaxed mb-6">
+              Peak bridal dates — especially Fridays &amp; Saturdays — book out weeks ahead in Viluppuram. Secure your slot before the calendar turns red.
+            </p>
+            <ul class="space-y-3 text-sm text-stone-600 mb-8">
+              <li class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-red-500 shrink-0"></span>
+                Fully Booked — message for waitlist
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
+                Limited slots — only 2 left
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-stone-300 shrink-0"></span>
+                Open for enquiry
+              </li>
+            </ul>
+            <a href="https://wa.me/918778729367?text=Hi%20Sandy!%20I%20want%20to%20reserve%20a%20date%20before%20it%20books%20out.%20Please%20share%20availability."
+               target="_blank"
+               rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 text-rose-950 font-semibold border-b-2 border-amber-400 pb-0.5 hover:text-rose-900 transition-colors">
+              Message to reserve a date
+              <i class="fa-solid fa-arrow-right text-sm"></i>
+            </a>
+          </div>
+
+          <div class="lg:col-span-3 reveal">
+            <div class="border border-rose-950/10 bg-stone-50 shadow-[0_16px_48px_-24px_rgba(76,5,25,0.2)]">
+              <!-- Month nav -->
+              <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-stone-200 bg-rose-950">
+                <button type="button" id="cal-prev" class="w-9 h-9 flex items-center justify-center text-stone-50 hover:text-amber-300 transition-colors" aria-label="Previous month">
+                  <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <h3 id="cal-title" class="font-serif text-xl sm:text-2xl text-stone-50"></h3>
+                <button type="button" id="cal-next" class="w-9 h-9 flex items-center justify-center text-stone-50 hover:text-amber-300 transition-colors" aria-label="Next month">
+                  <i class="fa-solid fa-chevron-right"></i>
+                </button>
+              </div>
+
+              <div class="p-4 sm:p-6">
+                <div class="grid grid-cols-7 gap-1 mb-2 text-center text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-stone-400">
+                  <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+                </div>
+                <div id="cal-grid" class="grid grid-cols-7 gap-1"></div>
+                <p class="text-[11px] text-stone-400 mt-4 text-center">
+                  Live-style availability preview · Confirm exact dates on WhatsApp
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         CONTACT / FOOTER CTA
+    ═══════════════════════════════════════════ -->
+    <section id="contact" class="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-10 overflow-hidden">
+      <div class="absolute inset-0 bg-rose-950" aria-hidden="true"></div>
+      <div class="absolute inset-0 opacity-30 pointer-events-none"
+        style="background: radial-gradient(ellipse at 20% 80%, #D97706 0%, transparent 50%), radial-gradient(ellipse at 90% 10%, #881337 0%, transparent 45%);"
+        aria-hidden="true"></div>
+
+      <div class="relative max-w-3xl mx-auto text-center reveal">
+        <p class="text-amber-400 text-xs uppercase tracking-[0.28em] font-semibold mb-4">Viluppuram · Tamil Nadu</p>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-stone-50 leading-tight mb-5">
+          Ready for your bridal stain story?
+        </h2>
+        <p class="text-rose-100/80 text-base sm:text-lg leading-relaxed mb-10 max-w-xl mx-auto">
+          Share your date, guest count, and preferred style — Sandy responds personally on WhatsApp, usually within a few hours.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+          <a href="https://wa.me/918778729367"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="btn-whatsapp-pulse inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-8 py-4 w-full sm:w-auto transition-colors">
+            <i class="fa-brands fa-whatsapp text-xl"></i>
+            Chat on WhatsApp
+          </a>
+          <a href="tel:+918778729367"
+             class="inline-flex items-center justify-center gap-2 border border-amber-400/60 text-stone-50 font-semibold px-8 py-4 w-full sm:w-auto hover:bg-amber-400/10 transition-colors">
+            <i class="fa-solid fa-phone"></i>
+            087787 29367
+          </a>
+        </div>
+
+        <address class="not-italic text-rose-100/70 text-sm leading-relaxed">
+          <i class="fa-solid fa-location-dot text-amber-400 mr-2"></i>
+          11/a Murugan Kovil Street, KK Rd, Anna Nagar, Viluppuram
+        </address>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-stone-950 text-stone-400 text-center text-xs sm:text-sm py-6 px-4">
+    <p>
+      <span class="font-serif text-stone-200 text-base">Sandy Mehandi Artist</span>
+      <span class="mx-2 text-amber-600/60">·</span>
+      © <span id="year"></span> · Skin-safe bridal henna · Viluppuram
+    </p>
+  </footer>
+
+  <!-- Floating WhatsApp FAB (mobile & desktop) -->
+  <a href="https://wa.me/918778729367"
+     target="_blank"
+     rel="noopener noreferrer"
+     class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow-lg hover:bg-emerald-500 hover:scale-105 transition-all duration-300 btn-whatsapp-pulse"
+     aria-label="Open WhatsApp chat">
+    <i class="fa-brands fa-whatsapp text-2xl"></i>
+  </a>
+
+  <!-- Lightbox modal -->
+  <div id="lightbox" class="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-stone-950/90 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Enlarged portfolio image">
+    <button type="button" id="lightbox-close" class="absolute top-4 right-4 w-11 h-11 text-stone-50 hover:text-amber-300 transition-colors text-2xl" aria-label="Close lightbox">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <img id="lightbox-img" src="" alt="" class="max-h-[85vh] max-w-full object-contain shadow-2xl border border-amber-400/30" />
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       APPLICATION LOGIC
+  ═══════════════════════════════════════════ -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ── Footer year ── */
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      /* ── Sticky header shrink ── */
+      const header = document.getElementById('site-header');
+      const onScroll = () => {
+        header.classList.toggle('is-scrolled', window.scrollY > 40);
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      /* ── Mobile menu ── */
+      const menuToggle = document.getElementById('menu-toggle');
+      const mobileNav = document.getElementById('mobile-nav');
+      menuToggle.addEventListener('click', () => {
+        mobileNav.classList.toggle('open');
+        const icon = menuToggle.querySelector('i');
+        icon.classList.toggle('fa-bars');
+        icon.classList.toggle('fa-xmark');
+      });
+      document.querySelectorAll('.mobile-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileNav.classList.remove('open');
+          const icon = menuToggle.querySelector('i');
+          icon.classList.add('fa-bars');
+          icon.classList.remove('fa-xmark');
+        });
+      });
+
+      /* ── Scroll reveal ── */
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add('visible');
+              io.unobserve(e.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        revealEls.forEach((el) => io.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('visible'));
+      }
+
+      /* ── Portfolio filter tabs ── */
+      const filterTabs = document.querySelectorAll('.filter-tab');
+      const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+      filterTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          filterTabs.forEach((t) => t.classList.remove('active'));
+          tab.classList.add('active');
+          const filter = tab.dataset.filter;
+
+          portfolioItems.forEach((item) => {
+            const match = filter === 'all' || item.dataset.category === filter;
+            item.classList.toggle('hidden-filter', !match);
+            // Brief fade for polish
+            if (match) {
+              item.style.opacity = '0';
+              item.style.transform = 'scale(0.97)';
+              requestAnimationFrame(() => {
+                item.style.transition = 'opacity 0.35s ease, transform 0.35s ease';
+                item.style.opacity = '1';
+                item.style.transform = 'scale(1)';
+              });
+            }
+          });
+        });
+      });
+
+      /* ── Lightbox ── */
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxClose = document.getElementById('lightbox-close');
+
+      function openLightbox(src, alt) {
+        lightboxImg.src = src;
+        lightboxImg.alt = alt || '';
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      portfolioItems.forEach((item) => {
+        item.addEventListener('click', () => {
+          openLightbox(item.dataset.src, item.dataset.alt);
+        });
+      });
+      lightboxClose.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+      });
+
+      /* ══════════════════════════════════════
+         QUOTE ESTIMATOR — live pricing engine
+      ══════════════════════════════════════ */
+      const PACKAGES = {
+        bridal: {
+          label: 'Bridal Full Hands & Feet',
+          base: 5000,
+          perExtraHand: 800,   // beyond included 2 hands
+          includedHands: 2,
+          unit: 'hands',
+          qtyLabel: 'Number of Hands to design',
+          qtyMin: 2,
+          qtyMax: 4,
+          defaultQty: 2,
+          feetIncluded: true,  // bridal package already includes feet concept; toggle still adds premium detail
+          feetExtra: 1500
+        },
+        festive: {
+          label: 'Festive / Party Per Hand',
+          base: 200,
+          perExtraHand: 200,
+          includedHands: 1,
+          unit: 'hands',
+          qtyLabel: 'Number of Hands to design',
+          qtyMin: 1,
+          qtyMax: 20,
+          defaultQty: 2,
+          feetIncluded: false,
+          feetExtra: 1500
+        },
+        group: {
+          label: 'Baby Shower / Guest Group Package',
+          base: 2500,
+          perExtraHand: 350,   // per additional guest beyond package base of ~6
+          includedHands: 6,
+          unit: 'guests',
+          qtyLabel: 'Number of Guests',
+          qtyMin: 4,
+          qtyMax: 30,
+          defaultQty: 8,
+          feetIncluded: false,
+          feetExtra: 1500
+        }
+      };
+
+      let selectedType = 'bridal';
+      let feetOn = false;
+
+      const qtySlider = document.getElementById('qty-slider');
+      const qtyValue = document.getElementById('qty-value');
+      const qtyLabel = document.getElementById('qty-label');
+      const qtyMaxLabel = document.getElementById('qty-max-label');
+      const priceDisplay = document.getElementById('price-display');
+      const priceBreakdown = document.getElementById('price-breakdown');
+      const feetToggle = document.getElementById('feet-toggle');
+      const eventDateInput = document.getElementById('event-date');
+      const bookBtn = document.getElementById('book-whatsapp-btn');
+
+      // Default preferred date → 3 weeks out
+      const defaultDate = new Date();
+      defaultDate.setDate(defaultDate.getDate() + 21);
+      eventDateInput.value = defaultDate.toISOString().slice(0, 10);
+      eventDateInput.min = new Date().toISOString().slice(0, 10);
+
+      function formatINR(n) {
+        return '₹' + Math.round(n).toLocaleString('en-IN');
+      }
+
+      /**
+       * Calculate live estimate from current controls.
+       * Bridal: base 5000 for 2 hands (feet concept included); extra hands +800; feet toggle adds detail premium.
+       * Festive: ₹200 × hands; feet +1500.
+       * Group: base 2500 covers 6 guests; each extra +350; feet +1500.
+       */
+      function calculatePrice() {
+        const pkg = PACKAGES[selectedType];
+        const qty = parseInt(qtySlider.value, 10) || pkg.defaultQty;
+        let total = 0;
+        let breakdown = '';
+
+        if (selectedType === 'bridal') {
+          total = pkg.base;
+          const extraHands = Math.max(0, qty - pkg.includedHands);
+          if (extraHands > 0) total += extraHands * pkg.perExtraHand;
+          breakdown = extraHands > 0
+            ? `Bridal base ${formatINR(pkg.base)} + ${extraHands} extra hand(s)`
+            : 'Bridal package base (hands & classic feet coverage)';
+        } else if (selectedType === 'festive') {
+          total = pkg.base * qty;
+          breakdown = `${qty} hand(s) × ${formatINR(pkg.base)}`;
+        } else {
+          total = pkg.base;
+          const extraGuests = Math.max(0, qty - pkg.includedHands);
+          if (extraGuests > 0) total += extraGuests * pkg.perExtraHand;
+          breakdown = extraGuests > 0
+            ? `Group base ${formatINR(pkg.base)} (up to ${pkg.includedHands}) + ${extraGuests} guest(s)`
+            : `Group package base (up to ${pkg.includedHands} guests)`;
+        }
+
+        if (feetOn) {
+          total += pkg.feetExtra;
+          breakdown += ` · Feet +${formatINR(pkg.feetExtra)}`;
+        }
+
+        return { total, breakdown, qty, pkg };
+      }
+
+      function updatePriceUI() {
+        const { total, breakdown } = calculatePrice();
+        priceDisplay.textContent = formatINR(total);
+        priceBreakdown.textContent = breakdown;
+        qtyValue.textContent = qtySlider.value;
+      }
+
+      function applyPackageUI(type) {
+        selectedType = type;
+        const pkg = PACKAGES[type];
+        qtyLabel.textContent = pkg.qtyLabel;
+        qtySlider.min = pkg.qtyMin;
+        qtySlider.max = pkg.qtyMax;
+        qtySlider.value = pkg.defaultQty;
+        qtyMaxLabel.textContent = pkg.qtyMax;
+        updatePriceUI();
+      }
+
+      // Event option cards
+      document.querySelectorAll('.event-option').forEach((opt) => {
+        opt.addEventListener('click', () => {
+          document.querySelectorAll('.event-option').forEach((o) => o.classList.remove('selected'));
+          opt.classList.add('selected');
+          opt.querySelector('input').checked = true;
+          applyPackageUI(opt.dataset.type);
+        });
+      });
+
+      qtySlider.addEventListener('input', updatePriceUI);
+
+      // Feet toggle
+      feetToggle.addEventListener('click', () => {
+        feetOn = !feetOn;
+        feetToggle.classList.toggle('toggle-on', feetOn);
+        feetToggle.setAttribute('aria-checked', feetOn ? 'true' : 'false');
+        updatePriceUI();
+      });
+
+      /**
+       * Build a pre-filled WhatsApp deep link from the estimator state.
+       * Opens: https://wa.me/918778729367?text=...
+       */
+      function buildWhatsAppBookingURL() {
+        const { total, qty, pkg } = calculatePrice();
+        const dateVal = eventDateInput.value;
+        let dateText = 'my preferred date';
+        if (dateVal) {
+          const d = new Date(dateVal + 'T12:00:00');
+          dateText = d.toLocaleDateString('en-IN', {
+            weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+          });
+        }
+
+        const unitWord = pkg.unit === 'guests' ? 'guests' : 'hands';
+        const feetLine = feetOn ? 'with feet design add-on' : 'without feet add-on';
+
+        const message =
+          `Hi Sandy! I saw your stunning portfolio website. I would love to check your availability. ` +
+          `I used your calculator and estimated my package details: ${pkg.label} with ${qty} ${unitWord} ` +
+          `(${feetLine}) for an estimated total of ${formatINR(total)}. Is ${dateText} available?`;
+
+        return 'https://wa.me/918778729367?text=' + encodeURIComponent(message);
+      }
+
+      bookBtn.addEventListener('click', () => {
+        window.open(buildWhatsAppBookingURL(), '_blank', 'noopener,noreferrer');
+      });
+
+      // Initialise estimator
+      applyPackageUI('bridal');
+
+      /* ══════════════════════════════════════
+         BOOKED-OUT CALENDAR MOCKUP
+         Generates current + navigable months with
+         FOMO badges on weekends / key dates.
+      ══════════════════════════════════════ */
+      const calTitle = document.getElementById('cal-title');
+      const calGrid = document.getElementById('cal-grid');
+      const calPrev = document.getElementById('cal-prev');
+      const calNext = document.getElementById('cal-next');
+
+      let viewYear = new Date().getFullYear();
+      let viewMonth = new Date().getMonth(); // 0-indexed
+
+      /**
+       * Deterministic "booking status" so the mockup feels consistent
+       * across page loads for the same date.
+       * weekends → mostly fully booked; midweek → limited or open
+       */
+      function getDayStatus(year, month, day) {
+        const date = new Date(year, month, day);
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        if (date < today) return null; // past
+
+        const dow = date.getDay(); // 0 Sun … 6 Sat
+        const seed = (year * 10000 + (month + 1) * 100 + day) % 7;
+
+        // Fridays & Saturdays: high demand
+        if (dow === 5 || dow === 6) {
+          if (seed <= 4) return 'full';
+          return 'limited';
+        }
+        // Sundays: often limited
+        if (dow === 0) {
+          if (seed <= 2) return 'full';
+          if (seed <= 4) return 'limited';
+          return 'open';
+        }
+        // Weekdays: mostly open, occasional limited
+        if (seed === 0) return 'limited';
+        if (seed === 1 && dow === 4) return 'full'; // some Thursdays booked
+        return 'open';
+      }
+
+      function renderCalendar(year, month) {
+        const monthName = new Date(year, month, 1).toLocaleDateString('en-IN', {
+          month: 'long', year: 'numeric'
+        });
+        calTitle.textContent = monthName;
+        calGrid.innerHTML = '';
+
+        const firstDow = new Date(year, month, 1).getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        const today = new Date();
+
+        // Leading empty cells
+        for (let i = 0; i < firstDow; i++) {
+          const empty = document.createElement('div');
+          empty.className = 'cal-day';
+          calGrid.appendChild(empty);
+        }
+
+        for (let day = 1; day <= daysInMonth; day++) {
+          const cell = document.createElement('div');
+          const status = getDayStatus(year, month, day);
+          const isToday =
+            day === today.getDate() &&
+            month === today.getMonth() &&
+            year === today.getFullYear();
+
+          cell.className = 'cal-day relative flex flex-col items-center justify-start pt-1.5 px-0.5 text-center border border-transparent';
+
+          if (status) cell.classList.add('has-status');
+
+          let dayNumClass = 'text-xs sm:text-sm font-medium text-stone-700';
+          if (isToday) {
+            dayNumClass = 'text-xs sm:text-sm font-bold text-rose-950';
+            cell.classList.add('bg-amber-50', 'border-amber-300/60');
+          }
+          if (status === 'full') dayNumClass = 'text-xs sm:text-sm font-medium text-stone-400 line-through';
+
+          let badgeHTML = '';
+          if (status === 'full') {
+            badgeHTML = '<span class="mt-0.5 text-[8px] sm:text-[9px] leading-tight text-red-600 font-semibold px-0.5">🔴 Full</span>';
+            cell.title = 'Fully Booked';
+          } else if (status === 'limited') {
+            badgeHTML = '<span class="mt-0.5 text-[8px] sm:text-[9px] leading-tight text-emerald-700 font-semibold px-0.5">🟢 2 left</span>';
+            cell.title = 'Only 2 Slots Left!';
+          }
+
+          cell.innerHTML =
+            '<span class="' + dayNumClass + '">' + day + '</span>' + badgeHTML;
+
+          // Click limited/open days → WhatsApp with that date
+          if (status === 'limited' || status === 'open') {
+            cell.style.cursor = 'pointer';
+            cell.addEventListener('click', () => {
+              const d = new Date(year, month, day);
+              const nice = d.toLocaleDateString('en-IN', {
+                weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+              });
+              const msg = encodeURIComponent(
+                'Hi Sandy! I saw your availability calendar. Is ' + nice + ' available for a mehndi booking?'
+              );
+              window.open('https://wa.me/918778729367?text=' + msg, '_blank', 'noopener,noreferrer');
+            });
+          }
+
+          calGrid.appendChild(cell);
+        }
+      }
+
+      calPrev.addEventListener('click', () => {
+        viewMonth--;
+        if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+        renderCalendar(viewYear, viewMonth);
+      });
+      calNext.addEventListener('click', () => {
+        viewMonth++;
+        if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+        renderCalendar(viewYear, viewMonth);
+      });
+
+      renderCalendar(viewYear, viewMonth);
+    })();
+  </script>
+</body>
+</html>
